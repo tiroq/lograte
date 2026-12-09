@@ -17,7 +17,7 @@ def test_pipeline_eof():
 def test_idle_then_recovery():
     with subprocess.Popen(
         COMMAND + ["--interval", "0.2", "--idle-threshold", "0.3"],
-        stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0,
     ) as proc:
         try:
             def read_until(state):
@@ -43,5 +43,5 @@ def test_idle_then_recovery():
 
 
 def test_invalid_arguments():
-    result = subprocess.run(COMMAND + ["--interval", "nan"], input=b"", capture_output=True)
+    result = subprocess.run(COMMAND + ["--interval", "nan"], input=b"", capture_output=True, check=False)
     assert result.returncode == 2
